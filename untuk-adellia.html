@@ -4,44 +4,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Untuk Adellia Putri Fernanda</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pink-light: #fff0f5;
-    --pink-mid: #ffc2d9;
-    --pink-dark: #f06292;
-    --pink-deep: #c2185b;
-    --rose: #e91e63;
-    --text-dark: #4a1530;
-    --text-mid: #7b3255;
-    --white: #ffffff;
+    --wine-deep:   #230d18;
+    --wine:        #3d1024;
+    --wine-mid:    #5c1a34;
+    --gold:        #c9a24b;
+    --gold-soft:   #e6d3a0;
+    --gold-dim:    #8a6f38;
+    --cream:       #f6efdf;
+    --ink:         #2a1a20;
+    --text-soft:   #d9c6bd;
+    --text-faint:  #b39a94;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--pink-light);
-    color: var(--text-dark);
+    font-family: 'EB Garamond', serif;
+    background: var(--wine-deep);
+    color: var(--text-soft);
     overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: var(--wine-deep); }
+
+  .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
 
   /* PROGRESS */
   .progress-bar {
-    position: fixed; top: 0; left: 0; height: 3px;
-    background: linear-gradient(90deg, var(--pink-dark), var(--rose));
-    transition: width 0.5s ease; z-index: 999;
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    transition: width 0.6s ease; z-index: 999;
   }
 
-  /* FLOATING HEARTS */
-  .floating-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .heart-float {
-    position: absolute; opacity: 0;
-    animation: floatUp 7s ease-in infinite;
+  /* AMBIENT DRIFT — sparse, slow, not confetti */
+  .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .spark {
+    position: absolute; bottom: -10px;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold-soft);
+    opacity: 0;
+    animation: drift linear infinite;
+    box-shadow: 0 0 6px 1px rgba(230,211,160,0.5);
   }
-  @keyframes floatUp {
-    0%   { transform: translateY(100vh); opacity: 0.5; }
-    100% { transform: translateY(-80px); opacity: 0; }
+  @keyframes drift {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-105vh) translateX(20px); opacity: 0; }
+  }
+
+  /* ORNAMENT — signature motif: a thin gold rule with a diamond mark */
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 22px; width: 100%; max-width: 220px; }
+  .ornament .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim)); }
+  .ornament .line.r { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+  .ornament .diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+  .monogram {
+    width: 76px; height: 76px; border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 600;
+    font-size: 2rem; color: var(--gold-soft);
+    margin: 0 auto 18px;
+    position: relative;
+  }
+  .monogram::before {
+    content: ''; position: absolute; inset: -7px;
+    border: 1px solid var(--gold-dim); border-radius: 50%; opacity: 0.5;
   }
 
   /* HERO */
@@ -50,333 +90,316 @@
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     text-align: center;
-    background: linear-gradient(160deg, #fff0f5 0%, #ffd6e8 100%);
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,162,75,0.10), transparent 60%),
+      linear-gradient(160deg, var(--wine-deep) 0%, var(--wine) 100%);
     padding: 40px 24px;
     position: relative;
   }
 
-  .bear-main {
-    font-size: 100px;
-    animation: bearBounce 2.5s ease-in-out infinite;
-    position: relative; z-index: 1;
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-  @keyframes bearBounce {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-12px); }
-  }
-
   .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 6vw, 3.2rem);
-    color: var(--pink-deep);
-    margin: 16px 0 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    color: var(--cream);
+    margin: 4px 0 14px;
     position: relative; z-index: 1;
+    letter-spacing: 0.01em;
   }
 
   .hero-sub {
-    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-    color: var(--text-mid);
-    font-weight: 600;
-    line-height: 1.6;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--text-faint);
+    line-height: 1.8;
     position: relative; z-index: 1;
-    max-width: 400px;
+    max-width: 380px;
+    font-style: italic;
   }
 
   .start-btn {
-    margin-top: 28px;
-    padding: 16px 44px;
-    background: var(--pink-deep);
-    color: white; border: none; border-radius: 40px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 1.05rem; font-weight: 800;
+    margin-top: 34px;
+    padding: 15px 42px;
+    background: transparent;
+    color: var(--gold-soft); border: 1px solid var(--gold-dim); border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
     cursor: pointer; position: relative; z-index: 1;
-    box-shadow: 0 6px 20px rgba(194,24,91,0.3);
-    transition: transform 0.2s, box-shadow 0.2s;
-    letter-spacing: 0.3px;
+    transition: all 0.35s ease;
   }
-  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(194,24,91,0.4); }
+  .start-btn:hover { background: var(--gold); color: var(--wine-deep); border-color: var(--gold); box-shadow: 0 0 24px rgba(201,162,75,0.35); }
 
   /* SECTIONS */
-  section { display: none; min-height: 100vh; padding: 50px 20px; align-items: center; justify-content: center; flex-direction: column; text-align: center; position: relative; z-index: 1; }
-  section.active { display: flex; animation: fadeIn 0.5s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  section { display: none; min-height: 100vh; padding: 60px 20px; align-items: center; justify-content: center; flex-direction: column; text-align: center; position: relative; z-index: 1; background: var(--wine-deep); }
+  section.active { display: flex; animation: fadeIn 0.7s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
   /* CARD */
   .card {
-    background: white;
-    border-radius: 24px;
-    padding: 36px 28px;
-    max-width: 520px; width: 100%;
-    box-shadow: 0 8px 40px rgba(194,24,91,0.1);
-    border: 1.5px solid var(--pink-mid);
+    background: linear-gradient(180deg, rgba(92,26,52,0.35), rgba(61,16,36,0.35));
+    backdrop-filter: blur(2px);
+    border-radius: 4px;
+    padding: 44px 32px;
+    max-width: 480px; width: 100%;
+    border: 1px solid rgba(201,162,75,0.28);
     position: relative;
   }
+  .card::before, .card::after {
+    content: ''; position: absolute; width: 18px; height: 18px;
+    border: 1px solid var(--gold-dim); opacity: 0.7;
+  }
+  .card::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+  .card::after  { bottom: 8px; right: 8px; border-left: none; border-top: none; }
 
   .badge {
-    background: var(--pink-deep);
-    color: white; font-weight: 800;
-    padding: 6px 20px; border-radius: 40px;
-    display: inline-block; font-size: 0.78rem;
-    margin-bottom: 14px; letter-spacing: 2px;
-    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 600;
+    color: var(--gold-soft);
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 4px;
   }
-
-  .card-icon { font-size: 52px; margin-bottom: 12px; line-height: 1; }
+  .badge-label {
+    font-family: 'Jost', sans-serif; font-size: 0.68rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 18px; display: block;
+  }
 
   .card-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--pink-deep);
-    font-size: 1.6rem;
-    margin-bottom: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 1.75rem;
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
   }
 
-  .card-desc { color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+  .card-desc { color: var(--text-soft); font-size: 1.02rem; line-height: 1.75; margin-bottom: 24px; }
+  .card-hint { font-size: 0.85rem; color: var(--text-faint); font-style: italic; margin-top: -12px; margin-bottom: 20px; }
 
   /* PUZZLE */
-  .puzzle-slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .puzzle-slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 18px 0; }
   .letter-box {
-    width: 50px; height: 50px; border-radius: 12px;
-    background: var(--pink-light); border: 2px solid var(--pink-mid);
+    width: 48px; height: 56px;
+    background: rgba(0,0,0,0.15); border: 1px solid var(--gold-dim);
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem; font-weight: 800; color: var(--pink-deep);
-    transition: all 0.2s;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--gold-soft);
+    transition: all 0.25s;
   }
   .letter-box.filled {
-    background: var(--pink-deep); color: white; border-color: var(--pink-deep);
-    transform: scale(1.05);
-    animation: popIn 0.25s ease;
+    background: var(--gold); color: var(--wine-deep); border-color: var(--gold);
+    animation: popIn 0.3s ease;
   }
-  @keyframes popIn { 0% { transform: scale(0.5); } 70% { transform: scale(1.1); } 100% { transform: scale(1.05); } }
+  @keyframes popIn { 0% { transform: scale(0.85); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
 
-  .shuffle-letters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+  .shuffle-letters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0 4px; }
   .shuffle-btn {
-    width: 46px; height: 46px; border-radius: 10px;
-    background: white; border: 2px solid var(--pink-mid);
-    font-size: 1.2rem; font-weight: 800; color: var(--pink-deep);
-    cursor: pointer; transition: all 0.15s;
-    font-family: 'Nunito', sans-serif;
+    width: 44px; height: 44px;
+    background: transparent; border: 1px solid rgba(201,162,75,0.4);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600; color: var(--text-soft);
+    cursor: pointer; transition: all 0.2s;
   }
-  .shuffle-btn:hover:not(.used) { background: var(--pink-dark); color: white; border-color: var(--pink-dark); transform: scale(1.1); }
-  .shuffle-btn.used { opacity: 0.25; cursor: default; }
+  .shuffle-btn:hover:not(.used) { background: rgba(201,162,75,0.15); border-color: var(--gold); color: var(--gold-soft); }
+  .shuffle-btn.used { opacity: 0.2; cursor: default; }
 
   /* QUIZ OPTIONS */
-  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
   .opt-btn {
-    padding: 13px 18px; border-radius: 12px;
-    border: 2px solid var(--pink-mid); background: var(--pink-light);
-    font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 700;
-    color: var(--text-dark); cursor: pointer; transition: all 0.2s; text-align: left;
+    padding: 14px 18px;
+    border: 1px solid rgba(201,162,75,0.3); background: rgba(0,0,0,0.12);
+    font-family: 'EB Garamond', serif; font-size: 1.02rem;
+    color: var(--text-soft); cursor: pointer; transition: all 0.2s; text-align: left;
   }
-  .opt-btn:hover { background: var(--pink-mid); border-color: var(--pink-dark); }
-  .opt-btn.correct { background: #e8f5e9; border-color: #43a047; color: #1b5e20; }
-  .opt-btn.wrong   { background: #fce4ec; border-color: #e91e63; color: #880e4f; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(201,162,75,0.1); color: var(--gold-soft); }
+  .opt-btn.correct { background: rgba(201,162,75,0.18); border-color: var(--gold); color: var(--gold-soft); }
+  .opt-btn.wrong   { background: rgba(0,0,0,0.2); border-color: rgba(217,198,189,0.3); color: var(--text-faint); }
 
   /* INPUT */
   .text-input {
-    width: 100%; padding: 12px 16px;
-    border-radius: 12px; border: 2px solid var(--pink-mid);
-    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
-    color: var(--text-dark); background: var(--pink-light);
+    width: 100%; padding: 13px 16px;
+    border: 1px solid var(--gold-dim); background: rgba(0,0,0,0.15);
+    font-family: 'EB Garamond', serif; font-size: 1.05rem;
+    color: var(--cream);
     text-align: center; outline: none; transition: border-color 0.2s;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
-  .text-input:focus { border-color: var(--pink-dark); }
+  .text-input::placeholder { color: var(--text-faint); font-style: italic; }
+  .text-input:focus { border-color: var(--gold); }
 
   /* FEEDBACK */
-  .feedback { padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-top: 8px; display: none; }
+  .feedback { padding: 11px 16px; font-size: 0.92rem; margin-top: 10px; display: none; font-style: italic; border-left: 2px solid transparent; }
   .feedback.show { display: block; }
-  .feedback.good { background: #e8f5e9; color: #2e7d32; }
-  .feedback.bad  { background: #fce4ec; color: #880e4f; }
+  .feedback.good { border-color: var(--gold); color: var(--gold-soft); }
+  .feedback.bad  { border-color: rgba(217,198,189,0.4); color: var(--text-faint); }
 
   /* NEXT BTN */
   .next-btn {
-    margin-top: 20px; padding: 13px 36px;
-    background: var(--pink-deep); color: white; border: none; border-radius: 40px;
-    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
-    cursor: pointer; box-shadow: 0 4px 16px rgba(194,24,91,0.25);
-    transition: all 0.2s; display: none;
+    margin-top: 24px; padding: 13px 38px;
+    background: transparent; color: var(--gold-soft); border: 1px solid var(--gold-dim);
+    font-family: 'Jost', sans-serif; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; display: none;
   }
   .next-btn.show { display: inline-block; }
-  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(194,24,91,0.35); }
+  .next-btn:hover { background: var(--gold); color: var(--wine-deep); border-color: var(--gold); }
 
   /* RUNAWAY AREA */
   .runaway-iya {
-    display: block; width: 100%; padding: 14px;
-    border-radius: 12px;
-    background: var(--pink-deep); color: white; border: none;
-    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
-    cursor: pointer; box-shadow: 0 4px 16px rgba(194,24,91,0.25);
-    margin-bottom: 10px; position: relative; z-index: 3;
+    display: block; width: 100%; padding: 15px;
+    background: var(--gold); color: var(--wine-deep); border: 1px solid var(--gold);
+    font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; margin-bottom: 12px; position: relative; z-index: 3;
     transition: box-shadow 0.2s;
   }
-  .runaway-iya:hover { box-shadow: 0 8px 24px rgba(194,24,91,0.4); }
+  .runaway-iya:hover { box-shadow: 0 0 20px rgba(201,162,75,0.4); }
+  .runaway-iya:disabled { opacity: 0.5; }
 
   .runaway-arena {
-    position: relative; width: 100%; height: 110px; margin-bottom: 6px;
-    background: var(--pink-light); border-radius: 12px;
-    border: 1.5px dashed var(--pink-mid);
+    position: relative; width: 100%; height: 110px; margin-bottom: 8px;
+    background: rgba(0,0,0,0.15);
+    border: 1px dashed rgba(201,162,75,0.35);
     overflow: hidden;
   }
 
   .runaway-tidak {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-    padding: 11px 20px; border-radius: 10px;
-    background: white; border: 2px solid var(--pink-mid);
-    color: var(--text-mid);
-    font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800;
+    padding: 11px 20px;
+    background: transparent; border: 1px solid rgba(217,198,189,0.4);
+    color: var(--text-faint);
+    font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.05em;
     cursor: pointer; white-space: nowrap; z-index: 2;
-    transition: top 0.22s cubic-bezier(.23,1.2,.46,1), left 0.22s cubic-bezier(.23,1.2,.46,1);
+    transition: top 0.24s cubic-bezier(.23,1.2,.46,1), left 0.24s cubic-bezier(.23,1.2,.46,1);
   }
 
   /* FINAL */
   #final {
-    background: linear-gradient(160deg, #fff0f5 0%, #ffd6e8 100%);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201,162,75,0.08), transparent 55%),
+      linear-gradient(160deg, var(--wine-deep) 0%, var(--wine) 100%);
     min-height: 100vh;
   }
 
   .final-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 6vw, 3rem);
-    color: var(--pink-deep);
-    margin: 16px 0 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 600;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--cream);
+    margin: 6px 0 8px;
     line-height: 1.3;
   }
+  .final-sub { color: var(--text-faint); font-size: 0.95rem; letter-spacing: 0.05em; margin-bottom: 8px; }
 
   .love-letter {
-    background: white; border-radius: 20px;
-    padding: 28px 24px; max-width: 480px; width: 100%;
-    box-shadow: 0 8px 30px rgba(194,24,91,0.1);
-    border: 1.5px solid var(--pink-mid);
-    margin: 20px auto;
-    font-size: 0.97rem; line-height: 1.85;
-    color: var(--text-mid); text-align: left;
+    background: var(--cream); color: var(--ink);
+    padding: 38px 30px 30px; max-width: 460px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    margin: 26px auto;
+    font-size: 1.02rem; line-height: 1.9;
+    text-align: left;
     position: relative;
   }
-  .love-letter::before { content: '✉'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 2rem; }
-  .from-tag { margin-top: 16px; font-weight: 800; color: var(--pink-deep); font-size: 1rem; }
+  .love-letter p { font-family: 'EB Garamond', serif; }
+  .love-letter .seal {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--wine); border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-soft); font-size: 0.9rem; font-family: 'Cormorant Garamond', serif; font-style: italic;
+  }
+  .from-tag { margin-top: 20px; font-style: italic; color: var(--wine); font-size: 1.05rem; font-family: 'Cormorant Garamond', serif; }
 
   /* VIDEO */
-  .video-section { margin-top: 32px; width: 100%; max-width: 520px; }
+  .video-section { margin-top: 40px; width: 100%; max-width: 480px; }
   .video-label {
-    font-family: 'Playfair Display', serif;
-    color: var(--pink-deep); font-size: 1.3rem;
-    margin-bottom: 14px; display: block;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    color: var(--gold-soft); font-size: 1.3rem;
+    margin-bottom: 16px; display: block;
   }
   .video-frame {
-    border-radius: 16px; overflow: hidden;
-    box-shadow: 0 8px 30px rgba(194,24,91,0.15);
-    border: 2px solid var(--pink-mid);
-    background: #1a1a1a; position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    border: 1px solid var(--gold-dim);
+    background: #0c0c0c; position: relative;
   }
   .video-frame video { width: 100%; display: block; }
 
-  .video-placeholder {
-    aspect-ratio: 16/9;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 24px; text-align: center;
-    background: linear-gradient(135deg, #fff0f5, #ffd6e8);
-    color: var(--text-mid);
-  }
-  .video-placeholder .ico { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
-
-  /* Tombol "Pencet sini Bub" */
   .bub-btn {
-    margin-top: 14px;
-    padding: 13px 28px;
-    background: white;
-    color: var(--pink-deep);
-    border: 2px solid var(--pink-dark);
-    border-radius: 40px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.95rem; font-weight: 800;
+    margin-top: 16px;
+    padding: 14px 30px;
+    background: transparent;
+    color: var(--gold-soft);
+    border: 1px solid var(--gold-dim);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 4px 14px rgba(194,24,91,0.12);
+    transition: all 0.3s;
   }
-  .bub-btn:hover { background: var(--pink-deep); color: white; transform: translateY(-2px); }
+  .bub-btn:hover { background: var(--gold); color: var(--wine-deep); border-color: var(--gold); }
 
   /* FOOTER */
   footer {
-    background: var(--pink-deep); color: rgba(255,255,255,0.85);
-    text-align: center; padding: 28px 20px;
-    font-size: 0.88rem; line-height: 1.8;
+    background: var(--wine-deep); color: var(--text-faint);
+    text-align: center; padding: 34px 20px;
+    font-size: 0.82rem; line-height: 2;
+    border-top: 1px solid rgba(201,162,75,0.2);
+    font-family: 'Jost', sans-serif; letter-spacing: 0.04em;
   }
-  footer strong { color: white; }
+  footer strong { color: var(--gold-soft); font-weight: 500; }
 
-  /* CONFETTI */
+  /* CONFETTI — refined: falling gold petals, not primary-color confetti */
   .confetti-piece {
     position: fixed; pointer-events: none; z-index: 9999;
-    animation: confettiFall 3s ease-in forwards;
-    border-radius: 3px;
+    animation: confettiFall 3.4s ease-in forwards;
   }
   @keyframes confettiFall {
     0%   { transform: translateY(-40px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
   }
 
   @keyframes shake {
     0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-7px); }
-    75% { transform: translateX(7px); }
-  }
-
-  @keyframes bearBounce2 {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
   }
 
   /* ===== MOBILE ===== */
   @media (max-width: 480px) {
-    section { padding: 30px 14px; }
+    section { padding: 40px 14px; }
+    .card { padding: 32px 20px; }
+    .card-title { font-size: 1.5rem; }
+    .card-desc  { font-size: 0.92rem; }
+    .hero-title { font-size: 1.9rem; }
+    .monogram { width: 62px; height: 62px; font-size: 1.6rem; }
+    .start-btn  { padding: 14px 34px; font-size: 0.78rem; }
 
-    .card { padding: 24px 16px; border-radius: 18px; }
-
-    .card-title { font-size: 1.3rem; }
-    .card-desc  { font-size: 0.88rem; }
-    .card-icon  { font-size: 42px; }
-
-    .hero-title { font-size: 1.7rem; }
-    .bear-main  { font-size: 80px; }
-    .start-btn  { padding: 14px 36px; font-size: 0.95rem; }
-
-    /* Puzzle — kotak lebih kecil supaya muat */
-    .letter-box  { width: 42px; height: 42px; font-size: 1.1rem; border-radius: 10px; }
-    .shuffle-btn { width: 40px; height: 40px; font-size: 1rem; border-radius: 8px; }
+    .letter-box  { width: 40px; height: 48px; font-size: 1.2rem; }
+    .shuffle-btn { width: 38px; height: 38px; font-size: 1rem; }
     .puzzle-slots, .shuffle-letters { gap: 6px; }
 
-    /* Quiz options */
-    .opt-btn { font-size: 0.88rem; padding: 11px 14px; }
-
-    /* Input */
+    .opt-btn { font-size: 0.9rem; padding: 12px 14px; }
     .text-input { font-size: 0.95rem; padding: 11px 14px; }
 
-    /* Runaway */
     .runaway-arena { height: 130px; }
-    .runaway-tidak {
-      font-size: 0.82rem; padding: 9px 14px;
-      white-space: normal; text-align: center;
-      max-width: 90%;
-    }
-    .runaway-iya { font-size: 0.95rem; padding: 13px; }
+    .runaway-tidak { font-size: 0.72rem; padding: 9px 14px; white-space: normal; text-align: center; max-width: 88%; }
+    .runaway-iya { font-size: 0.8rem; padding: 13px; }
 
-    /* Next btn */
-    .next-btn { padding: 12px 28px; font-size: 0.92rem; }
+    .next-btn { padding: 12px 26px; font-size: 0.75rem; }
 
-    /* Final */
-    .final-title { font-size: 1.6rem; }
-    .love-letter { padding: 22px 16px; font-size: 0.9rem; }
-
-    /* Video */
-    .bub-btn { font-size: 0.88rem; padding: 11px 22px; }
+    .final-title { font-size: 1.7rem; }
+    .love-letter { padding: 30px 20px 24px; font-size: 0.92rem; }
+    .bub-btn { font-size: 0.75rem; padding: 12px 22px; }
   }
 
   @media (max-width: 360px) {
-    .card { padding: 20px 12px; }
-    .letter-box  { width: 37px; height: 37px; font-size: 1rem; }
-    .shuffle-btn { width: 36px; height: 36px; font-size: 0.95rem; }
+    .card { padding: 26px 14px; }
+    .letter-box  { width: 34px; height: 42px; font-size: 1.05rem; }
+    .shuffle-btn { width: 34px; height: 34px; font-size: 0.9rem; }
     .puzzle-slots, .shuffle-letters { gap: 5px; }
     .runaway-arena { height: 140px; }
   }
@@ -385,25 +408,26 @@
 <body>
 
 <div class="progress-bar" id="progress" style="width:0%"></div>
-<div class="floating-hearts" id="floatingHearts"></div>
+<div class="ambient" id="ambient"></div>
 
 <!-- ========== HERO ========== -->
 <div id="heroSection">
   <div class="hero">
-    <div class="bear-main">🐻</div>
-    <h1 class="hero-title">Halo, Adellia 🌸</h1>
-    <p class="hero-sub">Ada sesuatu yang ingin disampaikan untukmu.<br>Ikuti misinya satu per satu ya.</p>
-    <button class="start-btn" onclick="startMission()">Mulai &rarr;</button>
+    <div class="monogram">A</div>
+    <div class="eyebrow">Untuk Seseorang yang Istimewa</div>
+    <h1 class="hero-title">Adellia Putri Fernanda</h1>
+    <p class="hero-sub">Ada beberapa hal yang ingin kusampaikan kepadamu.<br>Ikuti setiap babak berikut, satu demi satu.</p>
+    <button class="start-btn" onclick="startMission()">Mulai</button>
   </div>
 </div>
 
-<!-- ========== MISI 1: PUZZLE SAYANG ========== -->
+<!-- ========== BABAK I: PUZZLE SAYANG ========== -->
 <section id="misi1">
   <div class="card">
-    <div class="badge">Misi 1</div>
-    <div class="card-icon">🧩</div>
-    <h2 class="card-title">Susun Kata Ini</h2>
-    <p class="card-desc">Klik huruf-huruf di bawah dan susun menjadi satu kata. Kata itu mewakili perasaan yang selalu ada.</p>
+    <span class="badge">I</span>
+    <span class="badge-label">Babak Pertama</span>
+    <h2 class="card-title">Rangkai Kata Ini</h2>
+    <p class="card-desc">Pilih huruf-huruf di bawah dan susun menjadi satu kata. Kata itu mewakili sesuatu yang selalu ada untukmu.</p>
 
     <div class="puzzle-slots" id="slots1">
       <div class="letter-box" id="slot0"></div>
@@ -416,78 +440,77 @@
     <div class="shuffle-letters" id="shuffle1"></div>
 
     <div class="feedback" id="fb1"></div>
-    <button class="next-btn" id="next1" onclick="goTo('misi2')">Lanjut &rarr;</button>
+    <button class="next-btn" id="next1" onclick="goTo('misi2')">Lanjutkan</button>
   </div>
 </section>
 
-<!-- ========== MISI 2: QUIZ ========== -->
+<!-- ========== BABAK II: QUIZ ========== -->
 <section id="misi2">
   <div class="card">
-    <div class="badge">Misi 2</div>
-    <div class="card-icon">🎯</div>
-    <h2 class="card-title">Pilih Jawabanmu</h2>
-    <p class="card-desc">Waktu kamu sedih, hal apa yang paling kamu butuhkan?</p>
+    <span class="badge">II</span>
+    <span class="badge-label">Babak Kedua</span>
+    <h2 class="card-title">Sebuah Pertanyaan</h2>
+    <p class="card-desc">Kalau ada satu waktu luang, ingin dihabiskan dengan cara apa?</p>
 
     <div class="options">
-      <button class="opt-btn" onclick="checkQuiz(this,false)">Makan sesuatu yang enak</button>
-      <button class="opt-btn" onclick="checkQuiz(this,false)">Main HP sampai ketiduran</button>
-      <button class="opt-btn" onclick="checkQuiz(this,true)">Dipeluk orang yang kamu sayangi</button>
-      <button class="opt-btn" onclick="checkQuiz(this,false)">Dengerin musik sendirian</button>
+      <button class="opt-btn" onclick="checkQuiz(this,false)">Menonton film sendirian</button>
+      <button class="opt-btn" onclick="checkQuiz(this,false)">Tidur seharian penuh</button>
+      <button class="opt-btn" onclick="checkQuiz(this,true)">Menghabiskannya bersama orang tersayang</button>
+      <button class="opt-btn" onclick="checkQuiz(this,false)">Jalan-jalan sendiri tanpa tujuan</button>
     </div>
 
     <div class="feedback" id="fb2"></div>
-    <button class="next-btn" id="next2" onclick="goTo('misi3')">Lanjut &rarr;</button>
+    <button class="next-btn" id="next2" onclick="goTo('misi3')">Lanjutkan</button>
   </div>
 </section>
 
-<!-- ========== MISI 3: TEBAK NAMA ========== -->
+<!-- ========== BABAK III: TEBAK NAMA ========== -->
 <section id="misi3">
   <div class="card">
-    <div class="badge">Misi 3</div>
-    <div class="card-icon">🔍</div>
-    <h2 class="card-title">Teka-Teki Kecil</h2>
-    <p class="card-desc">Siapa nama panggilan sayang pacarmu? Tanya ke dia dulu sebelum menjawab.</p>
-    <p style="font-size:0.82rem; color:var(--text-mid); margin-bottom:14px; font-style:italic;">Petunjuk: Nama panggilannya unik dan lucu.</p>
+    <span class="badge">III</span>
+    <span class="badge-label">Babak Ketiga</span>
+    <h2 class="card-title">Sebuah Teka-Teki</h2>
+    <p class="card-desc">Siapa nama panggilan sayang dari pacarmu? Tanyakan kepadanya sebelum menjawab.</p>
+    <p class="card-hint">Petunjuk — namanya unik dan tak biasa.</p>
 
-    <input class="text-input" type="text" id="inputTebak" placeholder="Ketik jawabanmu..." />
-    <button class="next-btn show" onclick="checkTebak()" style="margin-top:6px;">Cek Jawaban</button>
+    <input class="text-input" type="text" id="inputTebak" placeholder="Ketik jawabanmu di sini" />
+    <button class="next-btn show" onclick="checkTebak()" style="margin-top:8px;">Periksa Jawaban</button>
 
     <div class="feedback" id="fb3"></div>
-    <button class="next-btn" id="next3" onclick="goTo('misi4')">Lanjut &rarr;</button>
+    <button class="next-btn" id="next3" onclick="goTo('misi4')">Lanjutkan</button>
   </div>
 </section>
 
-<!-- ========== MISI 4: RUNAWAY ========== -->
+<!-- ========== BABAK IV: RUNAWAY ========== -->
 <section id="misi4">
   <div class="card" id="card4">
-    <div class="badge">Misi 4</div>
-    <div class="card-icon">💝</div>
+    <span class="badge">IV</span>
+    <span class="badge-label">Babak Keempat</span>
     <h2 class="card-title">Satu Pertanyaan</h2>
-    <p class="card-desc" style="font-weight:800; color:var(--pink-deep); font-size:1rem;">"Kamu sayang banget gak sama aku?"</p>
-    <p style="font-size:0.82rem; color:var(--text-mid); margin-bottom:16px;">Jawab jujur ya.</p>
+    <p class="card-desc" style="font-style:italic; color:var(--gold-soft); font-size:1.1rem;">"Apakah kamu benar-benar menyayangiku?"</p>
+    <p class="card-hint" style="margin-bottom:20px;">Jawablah dengan jujur.</p>
 
-    <button class="runaway-iya" onclick="answerYes4()">Sayang banget</button>
+    <button class="runaway-iya" onclick="answerYes4()">Sangat Menyayangimu</button>
 
     <div class="runaway-arena" id="arena4">
       <button class="runaway-tidak" id="noBtn4" onclick="runAway('noBtn4','arena4','noTexts4','noCount4')">
-        Nggak sayang
+        Tidak Sayang
       </button>
     </div>
 
     <div class="feedback" id="fb4"></div>
-    <button class="next-btn" id="next4" onclick="goTo('misi5')">Lanjut &rarr;</button>
+    <button class="next-btn" id="next4" onclick="goTo('misi5')">Lanjutkan</button>
   </div>
 </section>
 
-<!-- ========== MISI 5: PUZZLE JUNI ========== -->
+<!-- ========== BABAK V: PUZZLE JUNI ========== -->
 <section id="misi5">
   <div class="card">
-    <div class="badge">Misi 5</div>
-    <div class="card-icon" style="font-size:0;">
-      <div style="display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:18px;background:var(--pink-deep);color:white;font-family:'Playfair Display',serif;font-size:2.2rem;box-shadow:0 6px 18px rgba(194,24,91,0.3);margin-bottom:4px;">20</div>
-    </div>
-    <h2 class="card-title">Bulan Spesial Kita</h2>
-    <p class="card-desc">Susun huruf-huruf ini menjadi bulan pertama kali kita jadian.</p>
+    <span class="badge">V</span>
+    <span class="badge-label">Babak Kelima</span>
+    <div class="monogram" style="font-size:1.7rem; margin-bottom:16px;">20</div>
+    <h2 class="card-title">Bulan yang Berkesan</h2>
+    <p class="card-desc">Susun huruf-huruf berikut menjadi bulan pertama kali kita bersama.</p>
 
     <div class="puzzle-slots" id="slots2">
       <div class="letter-box" id="s2-0"></div>
@@ -498,61 +521,62 @@
     <div class="shuffle-letters" id="shuffle2"></div>
 
     <div class="feedback" id="fb5"></div>
-    <button class="next-btn" id="next5" onclick="goTo('misi6')">Lanjut &rarr;</button>
+    <button class="next-btn" id="next5" onclick="goTo('misi6')">Lanjutkan</button>
   </div>
 </section>
 
-<!-- ========== MISI 6: RUNAWAY 2 ========== -->
+<!-- ========== BABAK VI: RUNAWAY 2 ========== -->
 <section id="misi6">
   <div class="card" id="card6">
-    <div class="badge">Misi 6</div>
-    <div class="card-icon">🌙</div>
-    <h2 class="card-title">Pertanyaan Terakhir</h2>
-    <p class="card-desc" style="font-weight:800; color:var(--pink-deep); font-size:1rem;">"Kamu mau terus sama aku?"</p>
-    <p style="font-size:0.82rem; color:var(--text-mid); margin-bottom:16px;">Jawab dengan jujur.</p>
+    <span class="badge">VI</span>
+    <span class="badge-label">Babak Terakhir</span>
+    <h2 class="card-title">Pertanyaan Penutup</h2>
+    <p class="card-desc" style="font-style:italic; color:var(--gold-soft); font-size:1.1rem;">"Maukah kamu terus bersamaku?"</p>
+    <p class="card-hint" style="margin-bottom:20px;">Jawablah dengan jujur.</p>
 
-    <button class="runaway-iya" onclick="answerYes6()">Mau, selamanya</button>
+    <button class="runaway-iya" onclick="answerYes6()">Ya, Selamanya</button>
 
     <div class="runaway-arena" id="arena6">
       <button class="runaway-tidak" id="noBtn6" onclick="runAway('noBtn6','arena6','noTexts6','noCount6')">
-        Belum tahu
+        Belum Tahu
       </button>
     </div>
 
     <div class="feedback" id="fb6"></div>
-    <button class="next-btn" id="next6" onclick="goToFinal()">Lihat Hasilnya &rarr;</button>
+    <button class="next-btn" id="next6" onclick="goToFinal()">Lihat Hasilnya</button>
   </div>
 </section>
 
 <!-- ========== FINAL ========== -->
 <section id="final">
-  <div style="text-align:center; max-width:520px; padding:0 20px; width:100%;">
-    <div style="font-size:80px; animation:bearBounce2 2.5s ease-in-out infinite; line-height:1;">🐻</div>
-    <h1 class="final-title">Adellia,<br>Terima kasih ya.</h1>
+  <div style="text-align:center; max-width:480px; padding:0 20px; width:100%;">
+    <div class="monogram">A</div>
+    <div class="eyebrow">Penutup</div>
+    <h1 class="final-title">Adellia,<br>terima kasih untuk segalanya.</h1>
+    <div class="ornament"><span class="line"></span><span class="diamond"></span><span class="line r"></span></div>
 
     <div class="love-letter">
+      <div class="seal">❖</div>
       <p>Adellia Putri Fernanda,</p>
       <br>
-      <p>Bukan hal yang mudah untuk mengungkapkan ini, tapi aku ingin kamu tahu — setiap hari bersamamu adalah hari yang aku syukuri.</p>
+      <p>Bukan hal yang mudah untuk mengungkapkan ini dengan tepat, tapi aku ingin kamu tahu — setiap hari bersamamu adalah hari yang aku syukuri.</p>
       <br>
-      <p>Senyummu, caramu bicara, bahkan hal-hal kecil yang mungkin kamu anggap biasa — semuanya berarti buat aku.</p>
+      <p>Senyummu, caramu berbicara, bahkan hal-hal kecil yang mungkin kamu anggap biasa — semuanya berarti besar bagiku.</p>
       <br>
-      <p>Aku sayang kamu, dan aku selalu ingin ada untuk kamu.</p>
-      <p class="from-tag">— Pacar Kamu Tercinta 🐻</p>
+      <p>Aku menyayangimu, dan aku akan selalu berusaha ada untukmu.</p>
+      <p class="from-tag">— Pacarmu yang Menyayangimu</p>
     </div>
 
     <!-- VIDEO -->
     <div class="video-section">
-      <!-- Video tersembunyi, muncul setelah tombol dipencet -->
       <div class="video-frame" id="videoFrame" style="display:none;">
         <video id="ourVideo" controls playsinline style="width:100%;display:block;">
           <source src="video-kita.mp4" type="video/mp4">
         </video>
       </div>
 
-      <!-- TOMBOL BUB -->
       <button class="bub-btn" id="bubBtn" onclick="showVideo()">
-        🐻 Coba pencet ini Bub
+        Putar Kenangan Kita
       </button>
     </div>
 
@@ -562,24 +586,24 @@
 <!-- ========== FOOTER ========== -->
 <footer>
   <p>Dibuat untuk <strong>Adellia Putri Fernanda</strong></p>
-  <p>dari <strong>Pacar Kamu Tercinta</strong> &nbsp;🐻</p>
+  <p>dengan cinta, dari <strong>pacarmu</strong></p>
 </footer>
 
 <script>
-  // ===== FLOATING HEARTS =====
-  const hEmojis = ['💕','💗','🌸','✨','💝'];
-  function spawnHeart() {
+  // ===== AMBIENT DRIFT =====
+  function spawnSpark() {
     const el = document.createElement('div');
-    el.className = 'heart-float';
-    el.textContent = hEmojis[Math.floor(Math.random() * hEmojis.length)];
+    el.className = 'spark';
     el.style.left = Math.random() * 100 + 'vw';
-    el.style.fontSize = (12 + Math.random() * 14) + 'px';
-    el.style.animationDuration = (5 + Math.random() * 4) + 's';
-    el.style.animationDelay = Math.random() * 2 + 's';
-    document.getElementById('floatingHearts').appendChild(el);
-    setTimeout(() => el.remove(), 9000);
+    const size = 2 + Math.random() * 3;
+    el.style.width = size + 'px'; el.style.height = size + 'px';
+    el.style.animationDuration = (9 + Math.random() * 6) + 's';
+    el.style.animationDelay = Math.random() * 3 + 's';
+    document.getElementById('ambient').appendChild(el);
+    setTimeout(() => el.remove(), 16000);
   }
-  setInterval(spawnHeart, 900);
+  setInterval(spawnSpark, 1800);
+  for (let i=0;i<4;i++) spawnSpark();
 
   // ===== PROGRESS =====
   let step = 0;
@@ -636,11 +660,11 @@
     fb.classList.add('show');
     if (filled1.join('') === word1) {
       fb.className = 'feedback show good';
-      fb.textContent = 'Tepat! Itulah yang selalu ada untukmu. 💕';
+      fb.textContent = 'Tepat sekali. Itulah yang selalu ada untukmu.';
       document.getElementById('next1').classList.add('show');
     } else {
       fb.className = 'feedback show bad';
-      fb.textContent = 'Belum tepat, coba lagi ya.';
+      fb.textContent = 'Belum tepat. Coba sekali lagi.';
       setTimeout(resetPuzzle1, 1400);
     }
   }
@@ -661,12 +685,12 @@
     if (correct) {
       btn.classList.add('correct');
       fb.className = 'feedback show good';
-      fb.textContent = 'Betul. Pelukan dari orang tersayang memang tidak tergantikan.';
+      fb.textContent = 'Benar. Waktu bersama orang tersayang selalu yang paling berharga.';
       document.getElementById('next2').classList.add('show');
     } else {
       btn.classList.add('wrong');
       fb.className = 'feedback show bad';
-      fb.textContent = 'Hmm, ada jawaban yang lebih tepat. Coba lagi.';
+      fb.textContent = 'Ada jawaban yang lebih tepat. Coba sekali lagi.';
       setTimeout(() => {
         all.forEach(b => { b.disabled=false; b.classList.remove('wrong','correct'); });
         fb.classList.remove('show');
@@ -676,13 +700,13 @@
 
   // ===== TEBAK =====
   const wrongMsg = [
-    'Ih, gimana sih — salah.',
-    'Bukan itu, coba tanya lagi.',
-    'Salah lagi, masa nggak tahu.',
-    'Aduh, masih salah juga.',
-    'Coba pikir lagi, kamu pasti bisa.',
-    'Nggak gitu, tanya ke pacarnya dulu.',
-    'Salah terus, sabar ya.',
+    'Belum tepat.',
+    'Bukan itu — coba tanyakan lagi.',
+    'Masih keliru.',
+    'Coba pikirkan sekali lagi.',
+    'Belum tepat, jangan menyerah.',
+    'Tanyakan pada pemiliknya langsung.',
+    'Belum tepat. Coba lagi ya.',
   ];
   let wrongIdx = 0;
 
@@ -692,7 +716,7 @@
     fb.classList.add('show');
     if (val === 'bubub alessio') {
       fb.className = 'feedback show good';
-      fb.textContent = 'Betul! Bubub Alessio. 💕';
+      fb.textContent = 'Tepat. Bubub Alessio.';
       document.getElementById('next3').classList.add('show');
       document.querySelector('#misi3 .next-btn.show:not(#next3)').style.display = 'none';
     } else {
@@ -706,8 +730,8 @@
   }
 
   // ===== RUNAWAY =====
-  const noTexts4 = ['Nggak sayang','Nggak mau ngaku','Kabur dulu','Kejar dong','Byeee','Nggak bisaa','Jangan tanya','Skip','Nggak!','Hehe'];
-  const noTexts6 = ['Belum tahu','Nggak janji','Kabur dulu','Tanya besok','Hehe lari','Rahasia','Skip skip','Entahlah','Nggak!','Mungkin'];
+  const noTexts4 = ['Coba Lagi','Belum Saatnya','Nanti Dulu','Masih Ragu','Coba Kembali','Satu Lagi','Hampir','Masih Lari','Ayo Jujur','Terakhir Kali'];
+  const noTexts6 = ['Belum Tahu','Belum Janji','Nanti Saja','Coba Tanya Lagi','Masih Lari','Rahasia','Coba Kembali','Entahlah','Satu Lagi','Mungkin'];
   let noCount4 = 0, noCount6 = 0;
 
   function runAway(btnId, arenaId, textsKey, countKey) {
@@ -740,7 +764,7 @@
     document.querySelector('#misi4 .runaway-iya').disabled = true;
     const fb = document.getElementById('fb4');
     fb.className = 'feedback show good';
-    fb.textContent = 'Aku tau kok. Makasih ya sayang. 💕';
+    fb.textContent = 'Aku tahu. Terima kasih, sayang.';
     document.getElementById('next4').classList.add('show');
   }
 
@@ -749,7 +773,7 @@
     document.querySelector('#misi6 .runaway-iya').disabled = true;
     const fb = document.getElementById('fb6');
     fb.className = 'feedback show good';
-    fb.textContent = 'Aku juga mau selamanya sama kamu. 💕';
+    fb.textContent = 'Aku juga ingin selamanya bersamamu.';
     document.getElementById('next6').classList.add('show');
   }
 
@@ -788,26 +812,27 @@
     fb.classList.add('show');
     if (filled2.join('') === word2) {
       fb.className = 'feedback show good';
-      fb.textContent = 'Betul! Juni — bulan yang paling berkesan. 💕';
+      fb.textContent = 'Benar. Juni — bulan yang paling berkesan.';
       document.getElementById('next5').classList.add('show');
     } else {
       fb.className = 'feedback show bad';
-      fb.textContent = 'Belum tepat, coba lagi.';
+      fb.textContent = 'Belum tepat. Coba sekali lagi.';
       setTimeout(initPuzzle2, 1400);
     }
   }
 
-  // ===== CONFETTI =====
+  // ===== CONFETTI (refined: gold + cream, sparse) =====
   function confetti() {
-    const colors = ['#f06292','#ce93d8','#fff','#f8bbd0','#e91e63','#ffb74d'];
-    for (let i=0; i<70; i++) {
+    const colors = ['#c9a24b','#e6d3a0','#f6efdf','#8a6f38'];
+    for (let i=0; i<40; i++) {
       setTimeout(() => {
         const el = document.createElement('div');
         el.className = 'confetti-piece';
-        el.style.cssText = `left:${Math.random()*100}vw; background:${colors[Math.floor(Math.random()*colors.length)]}; width:${7+Math.random()*8}px; height:${7+Math.random()*8}px; border-radius:${Math.random()>.5?'50%':'3px'}; animation-duration:${2+Math.random()*2}s;`;
+        const size = 5 + Math.random()*6;
+        el.style.cssText = `left:${Math.random()*100}vw; background:${colors[Math.floor(Math.random()*colors.length)]}; width:${size}px; height:${size}px; border-radius:${Math.random()>.5?'50%':'1px'}; animation-duration:${2.6+Math.random()*2}s;`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 4000);
-      }, i * 45);
+        setTimeout(() => el.remove(), 4500);
+      }, i * 60);
     }
   }
 
