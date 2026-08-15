@@ -128,7 +128,7 @@
   .envelope.open .envelope-flap { transform: rotateX(180deg); }
 
   .envelope-seal {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    position: absolute; top: 92px; left: 50%; transform: translate(-50%,-50%);
     width: 42px; height: 42px; border-radius: 50%;
     background: var(--gold); color: var(--wine-deep);
     display: flex; align-items: center; justify-content: center;
@@ -139,14 +139,15 @@
   .envelope.open .envelope-seal { opacity: 0; transform: translate(-50%,-50%) scale(0.5); }
 
   .envelope-letter {
-    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%) translateY(0);
-    width: 172px; height: 100px;
+    position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%) translateY(0);
+    width: 172px; height: 92px;
     background: var(--cream);
     border: 1px solid var(--gold-dim);
-    z-index: 2;
-    transition: transform 0.85s cubic-bezier(.22,.61,.36,1) 0.35s;
+    z-index: 2; opacity: 0;
+    transition: transform 0.85s cubic-bezier(.22,.61,.36,1) 0.35s, opacity 0.4s ease 0.35s;
     display: flex; align-items: center; justify-content: center;
   }
+  .envelope.open .envelope-letter { opacity: 1; }
   .envelope-letter span {
     font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
     color: var(--wine); font-size: 1rem;
@@ -477,9 +478,9 @@
     .envelope-body::before { border-left-width: 90px; border-top-width: 62px; }
     .envelope-body::after  { border-right-width: 90px; border-top-width: 62px; }
     .envelope-flap { width: 180px; border-left-width: 90px; border-right-width: 90px; border-top-width: 76px; }
-    .envelope-letter { width: 140px; height: 82px; }
-    .envelope.open .envelope-letter { transform: translateX(-50%) translateY(-120px); }
-    .envelope-seal { width: 36px; height: 36px; font-size: 0.95rem; }
+    .envelope-letter { width: 140px; height: 76px; bottom: -6px; }
+    .envelope.open .envelope-letter { transform: translateX(-50%) translateY(-104px); }
+    .envelope-seal { width: 36px; height: 36px; font-size: 0.95rem; top: 76px; }
   }
 
   @media (max-width: 360px) {
