@@ -121,7 +121,7 @@
     border-right: 110px solid transparent;
     border-top: 92px solid var(--wine-mid);
     transform-origin: top center;
-    transition: transform 0.9s cubic-bezier(.6,-0.2,.35,1.4);
+    transition: transform 1s cubic-bezier(.22,.61,.36,1);
     z-index: 3;
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
   }
@@ -144,7 +144,7 @@
     background: var(--cream);
     border: 1px solid var(--gold-dim);
     z-index: 2;
-    transition: transform 0.9s cubic-bezier(.2,.9,.3,1.3) 0.15s;
+    transition: transform 0.85s cubic-bezier(.22,.61,.36,1) 0.35s;
     display: flex; align-items: center; justify-content: center;
   }
   .envelope-letter span {
@@ -698,7 +698,7 @@
     setTimeout(() => {
       document.getElementById('envelopeIntro').classList.add('hidden');
       document.getElementById('heroSection').style.display = 'block';
-    }, 950);
+    }, 1250);
   }
 
   // ===== AMBIENT DRIFT =====
