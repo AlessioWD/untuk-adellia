@@ -102,6 +102,7 @@
     width: 220px; height: 150px;
     cursor: pointer;
     margin: 0 auto;
+    perspective: 600px;
   }
   .envelope-body {
     position: absolute; inset: 0;
@@ -121,11 +122,12 @@
     border-right: 110px solid transparent;
     border-top: 92px solid var(--wine-mid);
     transform-origin: top center;
-    transition: transform 1s cubic-bezier(.22,.61,.36,1);
+    transition: transform 1s cubic-bezier(.22,.61,.36,1), opacity 0.4s ease 0.5s;
     z-index: 3;
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+    backface-visibility: hidden;
   }
-  .envelope.open .envelope-flap { transform: rotateX(180deg); }
+  .envelope.open .envelope-flap { transform: rotateX(180deg); opacity: 0; }
 
   .envelope-seal {
     position: absolute; top: 92px; left: 50%; transform: translate(-50%,-50%);
@@ -696,10 +698,15 @@
     if (envelopeOpened) return;
     envelopeOpened = true;
     document.getElementById('envelope').classList.add('open');
+    // Step 1: hold open state so letter can be read, then fade the whole intro out
     setTimeout(() => {
       document.getElementById('envelopeIntro').classList.add('hidden');
+    }, 1900);
+    // Step 2: only reveal hero once the intro's own fade (0.8s) has fully finished
+    setTimeout(() => {
+      document.getElementById('envelopeIntro').style.display = 'none';
       document.getElementById('heroSection').style.display = 'block';
-    }, 1250);
+    }, 2700);
   }
 
   // ===== AMBIENT DRIFT =====
