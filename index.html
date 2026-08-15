@@ -84,6 +84,84 @@
     border: 1px solid var(--gold-dim); border-radius: 50%; opacity: 0.5;
   }
 
+  /* ENVELOPE INTRO */
+  #envelopeIntro {
+    position: fixed; inset: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(201,162,75,0.10), transparent 60%),
+      linear-gradient(160deg, var(--wine-deep) 0%, var(--wine) 100%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #envelopeIntro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .envelope-wrap { text-align: center; }
+
+  .envelope {
+    position: relative;
+    width: 220px; height: 150px;
+    cursor: pointer;
+    margin: 0 auto;
+  }
+  .envelope-body {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, var(--wine-mid), var(--wine));
+    border: 1px solid var(--gold-dim);
+  }
+  .envelope-body::before, .envelope-body::after {
+    content: ''; position: absolute; top: 0; width: 0; height: 0;
+    border-top: 75px solid transparent;
+  }
+  .envelope-body::before { left: 0; border-left: 110px solid rgba(0,0,0,0.18); }
+  .envelope-body::after  { right: 0; border-right: 110px solid rgba(0,0,0,0.12); }
+
+  .envelope-flap {
+    position: absolute; top: 0; left: 0; width: 220px; height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 92px solid var(--wine-mid);
+    transform-origin: top center;
+    transition: transform 0.9s cubic-bezier(.6,-0.2,.35,1.4);
+    z-index: 3;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+  }
+  .envelope.open .envelope-flap { transform: rotateX(180deg); }
+
+  .envelope-seal {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold); color: var(--wine-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem;
+    z-index: 4; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .envelope.open .envelope-seal { opacity: 0; transform: translate(-50%,-50%) scale(0.5); }
+
+  .envelope-letter {
+    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%) translateY(0);
+    width: 172px; height: 100px;
+    background: var(--cream);
+    border: 1px solid var(--gold-dim);
+    z-index: 2;
+    transition: transform 0.9s cubic-bezier(.2,.9,.3,1.3) 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .envelope-letter span {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
+    color: var(--wine); font-size: 1rem;
+  }
+  .envelope.open .envelope-letter { transform: translateX(-50%) translateY(-146px); }
+
+  .envelope-hint {
+    margin-top: 34px;
+    font-family: 'Jost', sans-serif; font-size: 0.72rem;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold-dim);
+    animation: pulseHint 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseHint { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
   /* HERO */
   .hero {
     min-height: 100vh;
@@ -394,6 +472,14 @@
     .final-title { font-size: 1.7rem; }
     .love-letter { padding: 30px 20px 24px; font-size: 0.92rem; }
     .bub-btn { font-size: 0.75rem; padding: 12px 22px; }
+
+    .envelope { width: 180px; height: 124px; }
+    .envelope-body::before { border-left-width: 90px; border-top-width: 62px; }
+    .envelope-body::after  { border-right-width: 90px; border-top-width: 62px; }
+    .envelope-flap { width: 180px; border-left-width: 90px; border-right-width: 90px; border-top-width: 76px; }
+    .envelope-letter { width: 140px; height: 82px; }
+    .envelope.open .envelope-letter { transform: translateX(-50%) translateY(-120px); }
+    .envelope-seal { width: 36px; height: 36px; font-size: 0.95rem; }
   }
 
   @media (max-width: 360px) {
@@ -410,8 +496,21 @@
 <div class="progress-bar" id="progress" style="width:0%"></div>
 <div class="ambient" id="ambient"></div>
 
+<!-- ========== ENVELOPE INTRO ========== -->
+<div id="envelopeIntro">
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-letter"><span>Untuk Adellia</span></div>
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">❖</div>
+    </div>
+    <div class="envelope-hint">Sentuh untuk membuka</div>
+  </div>
+</div>
+
 <!-- ========== HERO ========== -->
-<div id="heroSection">
+<div id="heroSection" style="display:none;">
   <div class="hero">
     <div class="monogram">A</div>
     <div class="eyebrow">Untuk Seseorang yang Istimewa</div>
@@ -590,6 +689,18 @@
 </footer>
 
 <script>
+  // ===== ENVELOPE INTRO =====
+  let envelopeOpened = false;
+  function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    document.getElementById('envelope').classList.add('open');
+    setTimeout(() => {
+      document.getElementById('envelopeIntro').classList.add('hidden');
+      document.getElementById('heroSection').style.display = 'block';
+    }, 950);
+  }
+
   // ===== AMBIENT DRIFT =====
   function spawnSpark() {
     const el = document.createElement('div');
